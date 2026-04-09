@@ -1,26 +1,38 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-brand-50: #F8F8F6;
+  --color-brand-100: #EFEDE8;
+  --color-brand-200: #D8D6D0;
+  --color-brand-400: #9A9892;
+  --color-brand-600: #5C5B57;
+  --color-brand-800: #1E1E1C;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Map CSS variables to font families */
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Syne font shorthand for Tailwind font-[Syne] */
+.font-\[Syne\] {
+  font-family: var(--font-syne), sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Remove default button styles */
+button {
+  border: none;
+  cursor: pointer;
+}
+
+/* Focus styles */
+input:focus,
+button:focus-visible {
+  outline: 2px solid #1E1E1C;
+  outline-offset: 2px;
 }
